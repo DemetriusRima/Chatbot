@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedBuyCars Chatbot</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: black;
+    }
+
+    #chatbox {
+      width: 380px;
+      background: red;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      margin: 4px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    input {
+      width: 70%;
+      padding: 8px;
+      margin-top: 10px;
+    }
+
+    #botReply {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="chatbox">
+    <h3> Ask Our SBC Dealership Bot</h3>
+
+    <div>
+      <button onclick="askPreset('hours')">Hours</button>
+      <button onclick="askPreset('inventory')">Inventory</button>
+      <button onclick="askPreset('contact')">Contact Information</button>
+
+    </div>
+
+    <input type="text" id="userInput" placeholder="Ask a dealership question..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <p id="botReply">Click a question to begin.</p>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("userInput").value;
+      const response = await fetch(`http://localhost:8080/chat${encodeURIComponent(input)}`);
+      const text = await response.text();
+      document.getElementById("botReply").innerText = text;
+    }
+
+    function askPreset(question) {
+      document.getElementById("userInput").value = question;
+      sendMessage();
+    }
+  </script>
+</body>
+</html>
