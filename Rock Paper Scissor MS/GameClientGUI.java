@@ -23,7 +23,6 @@ public class GameClientGUI extends JFrame {
 
     public GameClientGUI() {
 
-        // Player name
         playerName =
                 JOptionPane.showInputDialog(
                         this,
