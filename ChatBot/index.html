@@ -1,12 +1,15 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SpeedBuyCars Chatbot</title>
+
   <style>
+
     body {
-      font-family: 'Times New Roman', Times, serif, sans-serif;
+      font-family: 'Times New Roman', Times, serif;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -16,60 +19,160 @@
     }
 
     #chatbox {
-      width: 380px;
+      width: 420px;
       background: red;
       padding: 20px;
       border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      color: white;
+    }
+
+    h3 {
+      text-align: center;
     }
 
     button {
       margin: 4px;
       padding: 8px 12px;
       cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: black;
+      color: white;
+    }
+
+    button:hover {
+      background: #333;
     }
 
     input {
       width: 70%;
       padding: 8px;
       margin-top: 10px;
+      border-radius: 6px;
+      border: none;
     }
 
-    #botReply {
+    #messages {
       margin-top: 15px;
-      font-weight: bold;
+      max-height: 250px;
+      overflow-y: auto;
+      background: white;
+      color: black;
+      padding: 10px;
+      border-radius: 8px;
     }
+
+    .user {
+      margin-bottom: 10px;
+      color: darkblue;
+    }
+
+    .bot {
+      margin-bottom: 15px;
+      color: darkred;
+    }
+
   </style>
+
 </head>
+
 <body>
+
   <div id="chatbox">
-    <h3> Ask Our SBC Dealership Bot</h3>
+
+    <h3>Ask Our SBC Dealership Bot</h3>
 
     <div>
+
       <button onclick="askPreset('hours')">Hours</button>
+
       <button onclick="askPreset('inventory')">Inventory</button>
+
       <button onclick="askPreset('contact')">Contact Information</button>
+
+      <button onclick="askPreset('location')">Location</button>
+
+      <button onclick="askPreset('services')">Services Offered</button>
+
+      <button onclick="askPreset('loan')">Financing Options</button>
+
+      <button onclick="askPreset('test drive')">Test Drive</button>
+
+      <button onclick="askPreset('warranty')">Warranty</button>
+
+      <button onclick="askPreset('trade-in')">Trade-In</button>
+
+      <button onclick="askPreset('maintenance')">Maintenance</button>
 
     </div>
 
-    <input type="text" id="userInput" placeholder="Ask a dealership question..." />
+    <br>
+
+    <input
+      type="text"
+      id="userInput"
+      placeholder="Ask a question...Or just click a button (Recommended)!"
+    />
+
     <button onclick="sendMessage()">Send</button>
 
-    <p id="botReply">Click a question to begin.</p>
+    <div id="messages"></div>
+
   </div>
 
   <script>
+
     async function sendMessage() {
-      const input = document.getElementById("userInput").value;
-      const response = await fetch(`http://localhost:8080/chat${encodeURIComponent(input)}`);
-      const text = await response.text();
-      document.getElementById("botReply").innerText = text;
+
+      let input = document.getElementById("userInput").value;
+
+      if (input.trim() === "") {
+        return;
+      }
+
+      let response = await fetch("/chat?msg=" + encodeURIComponent(input));
+
+      let text = await response.text();
+
+      let messages = document.getElementById("messages");
+
+      messages.innerHTML += `
+        <div class="user">
+          <b>You:</b> ${input}
+        </div>
+      `;
+
+      messages.innerHTML += `
+        <div class="bot">
+          <b>Bot:</b> ${text}
+        </div>
+      `;
+
+      messages.scrollTop = messages.scrollHeight;
+
+      document.getElementById("userInput").value = "";
     }
 
     function askPreset(question) {
+
       document.getElementById("userInput").value = question;
+
       sendMessage();
     }
+
+    // ENTER KEY SUPPORT
+    document.getElementById("userInput")
+      .addEventListener("keypress", function(event) {
+
+        if (event.key === "Enter") {
+          sendMessage();
+        }
+
+      });
+
   </script>
+
 </body>
 </html>
+```
